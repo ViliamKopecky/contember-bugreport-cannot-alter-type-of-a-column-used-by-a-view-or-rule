@@ -6,9 +6,8 @@ export class Something {
 
 @def.View(`
     SELECT
-        something.id,
-        something.value::text AS value
-    FROM something
+        1 AS temporary_disable_views_workaround
+    WHERE false
 `)
 export class SomethingView {
     id = def.uuidColumn().unique()
