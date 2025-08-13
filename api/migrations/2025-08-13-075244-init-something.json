@@ -1,0 +1,56 @@
+{
+	"formatVersion": 6,
+	"modifications": [
+		{
+			"modification": "updateSettings",
+			"op": "set",
+			"key": "tenant",
+			"value": {
+				"inviteExpirationMinutes": 10080
+			}
+		},
+		{
+			"modification": "updateSettings",
+			"op": "set",
+			"key": "content",
+			"value": {
+				"useExistsInHasManyFilter": true,
+				"shortDateResponse": true
+			}
+		},
+		{
+			"modification": "createEntity",
+			"entity": {
+				"name": "Something",
+				"primary": "id",
+				"primaryColumn": "id",
+				"tableName": "something",
+				"fields": {
+					"id": {
+						"name": "id",
+						"columnName": "id",
+						"columnType": "uuid",
+						"nullable": false,
+						"type": "Uuid"
+					}
+				},
+				"unique": [],
+				"indexes": [],
+				"eventLog": {
+					"enabled": true
+				}
+			}
+		},
+		{
+			"modification": "createColumn",
+			"entityName": "Something",
+			"field": {
+				"name": "value",
+				"columnName": "value",
+				"columnType": "integer",
+				"nullable": true,
+				"type": "Integer"
+			}
+		}
+	]
+}
