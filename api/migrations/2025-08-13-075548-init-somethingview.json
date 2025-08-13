@@ -1,0 +1,47 @@
+{
+	"formatVersion": 6,
+	"modifications": [
+		{
+			"modification": "createView",
+			"entity": {
+				"name": "SomethingView",
+				"primary": "id",
+				"primaryColumn": "id",
+				"tableName": "something_view",
+				"fields": {
+					"id": {
+						"name": "id",
+						"columnName": "id",
+						"columnType": "uuid",
+						"nullable": true,
+						"type": "Uuid"
+					},
+					"value": {
+						"name": "value",
+						"columnName": "value",
+						"columnType": "text",
+						"nullable": true,
+						"type": "String"
+					}
+				},
+				"unique": [],
+				"indexes": [],
+				"eventLog": {
+					"enabled": true
+				},
+				"view": {
+					"sql": "\n    SELECT\n        something.id,\n        something.value::text AS value\n    FROM something\n"
+				}
+			}
+		},
+		{
+			"modification": "createUniqueConstraint",
+			"entityName": "SomethingView",
+			"unique": {
+				"fields": [
+					"id"
+				]
+			}
+		}
+	]
+}
