@@ -1,0 +1,15 @@
+{
+	"formatVersion": 6,
+	"modifications": [
+		{
+			"modification": "updateColumnDefinition",
+			"entityName": "Something",
+			"fieldName": "value",
+			"definition": {
+				"columnType": "text",
+				"nullable": true,
+				"type": "String"
+			}
+		}
+	]
+}
