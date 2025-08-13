@@ -1,13 +1,14 @@
 import { SchemaDefinition as def } from '@contember/schema-definition'
 
 export class Something {
-    value = def.intColumn()
+    value = def.stringColumn()
 }
 
 @def.View(`
     SELECT
-        1 AS temporary_disable_views_workaround
-    WHERE false
+        something.id,
+        something.value::text AS value
+    FROM something
 `)
 export class SomethingView {
     id = def.uuidColumn().unique()
